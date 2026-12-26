@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Shega Consulting</title>
+<meta name="description" content="Contact Shega Consulting in Prague: shega.consulting.ltd@gmail.com, +420 604 962 398, or send a message through the form.">
+<link rel="canonical" href="https://shega.net/contact/">
+<meta property="og:title" content="Contact — Shega Consulting">
+<meta property="og:description" content="Contact Shega Consulting in Prague: shega.consulting.ltd@gmail.com, +420 604 962 398, or send a message through the form.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shega.net/contact/">
+<meta property="og:image" content="https://shega.net/images/hero-team.png">
+<meta name="theme-color" content="#10181a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+<a class="preskocit" href="#obsah">Skip to content</a>
+
+<header class="hlavicka">
+  <div class="hlavicka-obsah">
+    <a class="znacka" href="/"><span class="znacka-s">S</span> Shega Consulting</a>
+    <input type="checkbox" id="menu-prepinac" class="menu-prepinac">
+    <label for="menu-prepinac" class="menu-tlacitko" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav class="menu" aria-label="Main">
+      <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/services/">Services</a>
+          <a href="/projects/">Projects</a>
+          <a href="/careers/">Careers</a>
+          <a href="/contact/" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="obsah">
+
+  <section class="zahlavi uzky">
+    <div class="zahlavi-text">
+      <p class="stitek">Contact</p>
+      <h1>Get in touch</h1>
+      <p class="uvod">We're here to answer your questions and discuss how we can help your
+         organization achieve its goals.</p>
+    </div>
+  </section>
+
+  <section class="kontakt">
+    <div class="kontakt-udaje">
+      <h2>Contact information</h2>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:shega.consulting.ltd@gmail.com">shega.consulting.ltd@gmail.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+420604962398">+420 604 962 398</a></dd></div>
+        <div><dt>Office</dt><dd>Zámek Slovanka, Hlubočepy<br>152 00 Praha, Czech Republic</dd></div>
+        <div><dt>Hours</dt><dd>Monday – Friday: 9:00 – 19:00<br>Saturday – Sunday: Closed</dd></div>
+      </dl>
+      <h3>Why contact us</h3>
+      <ul class="duvody">
+        <li>Discuss your project management needs</li>
+        <li>Request a consultation or proposal</li>
+        <li>Inquire about partnership opportunities</li>
+        <li>Learn more about our services</li>
+        <li>Ask about career opportunities</li>
+      </ul>
+    </div>
+
+    <div class="kontakt-formular">
+      <h2>Send us a message</h2>
+      <p>We typically respond within one business day.</p>
+      <form id="formular" novalidate>
+        <div class="pole dve-pole">
+          <label><span class="popis">First name <i aria-hidden="true">*</i></span>
+            <input name="jmeno" required autocomplete="given-name"></label>
+          <label><span class="popis">Last name <i aria-hidden="true">*</i></span>
+            <input name="prijmeni" required autocomplete="family-name"></label>
+        </div>
+        <label class="pole"><span class="popis">Email address <i aria-hidden="true">*</i></span>
+          <input name="email" type="email" required autocomplete="email"></label>
+        <div class="pole dve-pole">
+          <label><span class="popis">Phone number</span>
+            <input name="telefon" type="tel" autocomplete="tel"></label>
+          <label><span class="popis">Company</span>
+            <input name="firma" autocomplete="organization"></label>
+        </div>
+        <label class="pole"><span class="popis">I'm interested in <i aria-hidden="true">*</i></span>
+          <select name="tema" required>
+            <option value="">Please choose…</option>
+            <option>Project management consulting</option>
+            <option>Business strategy consulting</option>
+            <option>General company information</option>
+            <option>Other services</option>
+          </select></label>
+        <label class="pole"><span class="popis">Project details</span>
+          <textarea name="zprava" rows="6"></textarea></label>
+        <!-- Past na roboty: clovek tohle pole nevidi, takze ho nevyplni. -->
+        <label class="past" aria-hidden="true" tabindex="-1">Leave this empty
+          <input name="web" autocomplete="off" tabindex="-1"></label>
+        <button class="tlacitko" type="submit">Send inquiry</button>
+        <p class="formular-stav" id="stav" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <script src="/formular.js"></script>
+</main>
+
+  <footer class="patka">
+    <div class="patka-obsah">
+      <div class="patka-znacka">
+        <a class="znacka" href="/"><span class="znacka-s">S</span> Shega Consulting</a>
+        <p>Delivering excellence in project management and business consulting solutions.</p>
+      </div>
+      <nav class="patka-sloupec" aria-label="Pages">
+        <h2>Pages</h2>
+        <a href="/about/">About</a>
+        <a href="/services/">Services</a>
+        <a href="/projects/">Projects</a>
+        <a href="/careers/">Careers</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <nav class="patka-sloupec" aria-label="Services">
+        <h2>Services</h2>
+        <a href="/services/pbm-ambassadorship/">PBM Ambassadorship</a>
+        <a href="/services/strategic-planning/">Strategic Planning</a>
+        <a href="/services/pmo-setup/">PMO Setup</a>
+        <a href="/services/change-management/">Change Management</a>
+      </nav>
+      <div class="patka-sloupec">
+        <h2>Contact</h2>
+        <a href="mailto:shega.consulting.ltd@gmail.com">shega.consulting.ltd@gmail.com</a>
+        <a href="tel:+420604962398">+420 604 962 398</a>
+        <p>Zámek Slovanka, Hlubočepy<br>152 00 Praha, Czech Republic</p>
+        <a href="https://linkedin.com" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="patka-spodek">
+      <span>&copy; 2026 Shega Consulting. All rights reserved.</span>
+      <span>Company registered in Prague, Czech Republic</span>
+    </div>
+  </footer>
+</body>
+</html>
