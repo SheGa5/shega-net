@@ -1,5 +1,5 @@
 // ── Generator webu ────────────────────────────────────────────────────────
-// Prevede obsah.js na statické HTML v korenu repozitare. GitHub Pages nic
+// Prevede obsah.js na staticke HTML v korenu repozitare. GitHub Pages nic
 // nespousti, takze co tady vznikne, to lidi uvidi.
 //
 //   node src/build.js
@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { stranka, text, odstavce } = require('./sablona');
-const { FIRMA, SLUZBY, PROJEKTY, DUVERNE, TYM, HODNOTY, POZICE, CISLA } = require('./obsah');
+const { FIRMA, SLUZBY, PBM, MARCO, PRACE, TYM, HODNOTY } = require('./obsah');
 
 const KOREN = path.join(__dirname, '..');
 
@@ -23,7 +23,6 @@ function zapis(url, html) {
 
 // ── Kousky, ktere se opakuji ──────────────────────────────────────────────
 
-// Stitek nad nadpisem. Nese informaci (cislo pripadu, obor), ne ozdobu.
 function sekce({ stitek, nadpis, uvod, obsah, trida }) {
   return `
   <section class="sekce${trida ? ' ' + trida : ''}">
@@ -62,8 +61,9 @@ function kartaSluzby(s) {
       </a>`;
 }
 
-function kartaProjektu(p) {
-  const vnitrek = `
+function kartaPrace(p) {
+  return `
+      <a class="karta projekt" href="/work/${p.slug}/">
         <div class="karta-hlava">
           <span class="obor">${p.obor}</span>
           <span class="rok">${p.dokonceno}</span>
@@ -71,9 +71,23 @@ function kartaProjektu(p) {
         <h3>${p.nazev}</h3>
         <p class="klient">${p.klient}</p>
         <p>${text(p.kratky)}</p>
-        ${p.detail ? '<span class="sipka">Case study</span>' : ''}`;
-  return p.detail
-    ? `<a class="karta projekt" href="/projects/${p.slug}/">${vnitrek}</a>`
+        <span class="sipka">Read more</span>
+      </a>`;
+}
+
+// Kapitola PBM. Stav je informace, ne ozdoba: rika, jestli uz je co cist.
+function kartaKapitoly(k) {
+  const vnitrek = `
+        <div class="karta-hlava">
+          <span class="obor">${k.cislo}</span>
+          <span class="rok">${k.stav}</span>
+        </div>
+        <h3>${k.nazev}</h3>
+        <p class="klient">${text(k.kratky)}</p>
+        <p>${text(k.popis)}</p>
+        ${k.odkaz ? `<span class="sipka">${k.odkazPopisek}</span>` : ''}`;
+  return k.odkaz
+    ? `<a class="karta projekt" href="${k.odkaz}">${vnitrek}</a>`
     : `<article class="karta projekt staticky">${vnitrek}</article>`;
 }
 
@@ -90,10 +104,18 @@ function domu() {
          elevate your organization's performance and achieve sustainable growth.</p>
       <p class="tlacitka">
         <a class="tlacitko" href="/contact/">Start a conversation</a>
-        <a class="tlacitko druhy svetly" href="/projects/">View our work</a>
+        <a class="tlacitko druhy svetly" href="/work/">See the work</a>
       </p>
     </div>
   </section>
+
+  ${sekce({
+    stitek: 'Methodology',
+    nadpis: 'Project Business Management',
+    uvod: PBM.uvod,
+    obsah: `<p class="vice"><a href="/pbm/">The PBM chapters</a></p>`,
+    trida: 'sekce-pbm',
+  })}
 
   ${sekce({
     stitek: 'Who we are',
@@ -105,21 +127,15 @@ function domu() {
       <div class="dvojice">
         <div>
           <h3>Strategic insight</h3>
-          <p>Every initiative is meticulously planned to align with your organizational
-             objectives, ensuring that resources are utilized effectively to drive measurable
-             results.</p>
+          <p>Every initiative is planned to align with your organizational objectives,
+             so that scarce people and money go where they change the outcome.</p>
         </div>
         <div>
           <h3>Practical execution</h3>
-          <p>We don't just plan; we do. Our team works alongside yours to implement solutions
-             that create lasting value and sustainable growth.</p>
+          <p>We don't just plan; we do. We work alongside your team to implement
+             solutions that still stand after the engagement ends.</p>
         </div>
-      </div>
-      <figure class="citat">
-        <blockquote>Success is not just about finishing a project; it's about building a
-          legacy of excellence and capability within your organization.</blockquote>
-        <figcaption>Sarah Jenkins <span>Principal Consultant</span></figcaption>
-      </figure>`,
+      </div>`,
   })}
 
   ${sekce({
@@ -129,39 +145,12 @@ function domu() {
     trida: 'sekce-sluzby',
   })}
 
-  <section class="cisla">
-    <div class="cisla-obsah">
-      ${CISLA.map(([c, p]) => `<div><strong>${c}</strong><span>${p}</span></div>`).join('')}
-    </div>
-  </section>
-
-  ${sekce({
-    stitek: 'Why partner with us',
-    nadpis: 'We don\'t just consult; we collaborate',
-    uvod: `Our proven methodology and dedicated team ensure your projects succeed from
-           conception through completion.`,
-    obsah: `
-      <div class="mrizka dve">
-        <div class="duvod"><h3>Strategic expertise</h3><p>Deep industry knowledge combined
-          with innovative problem-solving. We analyze your unique situation to provide
-          tailored strategies.</p></div>
-        <div class="duvod"><h3>Proven track record</h3><p>Successful delivery of complex
-          projects across diverse industries. Our portfolio speaks to our ability to handle
-          challenges of any scale.</p></div>
-        <div class="duvod"><h3>Collaborative approach</h3><p>Working alongside your team to
-          build sustainable capabilities. We believe in knowledge transfer and empowering
-          your internal resources.</p></div>
-        <div class="duvod"><h3>Results driven</h3><p>We focus on tangible outcomes. Every
-          strategy is measured against clear indicators to ensure we deliver real value to
-          your bottom line.</p></div>
-      </div>`,
-  })}
-
   ${sekce({
     stitek: 'Selected work',
-    nadpis: 'Featured projects',
-    obsah: `<div class="mrizka tri">${PROJEKTY.filter(p => p.detail).map(kartaProjektu).join('')}</div>
-      <p class="vice"><a href="/projects/">All projects</a></p>`,
+    nadpis: 'Things you can open',
+    uvod: `Two pieces of work that exist outside a slide deck — a system in daily use
+           and a methodology you can read.`,
+    obsah: `<div class="mrizka dve">${PRACE.map(kartaPrace).join('')}</div>`,
   })}
 
   ${vyzva('Ready to transform your business?',
@@ -181,10 +170,10 @@ function oNas() {
   <section class="zahlavi">
     <div class="zahlavi-text">
       <p class="stitek">About us</p>
-      <h1>A team built around delivery</h1>
-      <p class="uvod">We are a dedicated team of project management and business consulting
-         professionals committed to helping organizations achieve their strategic goals
-         through innovative solutions and expert guidance.</p>
+      <h1>A practice built around delivery</h1>
+      <p class="uvod">Shega Consulting is a small project management and business
+         consulting practice in Prague, working directly with the people who have to
+         make the decisions — and bringing in partners when a job needs more hands.</p>
     </div>
     <img class="zahlavi-foto" src="/images/building.png" alt="" width="576" height="768">
   </section>
@@ -196,34 +185,28 @@ function oNas() {
       <div class="dvojice">
         <div>
           <h3>Our mission</h3>
-          <p>To empower organizations with strategic insights and practical solutions that
-             drive sustainable growth and operational excellence. We believe in building
-             long-term partnerships based on trust, transparency, and measurable results.</p>
-          <p>Our approach combines deep industry expertise with innovative methodologies to
-             deliver tailored solutions that address your unique challenges.</p>
+          <p>To give organizations the insight and the practical help to grow without
+             breaking what already works. Long-term partnerships built on being
+             straight with each other, including when the news is bad.</p>
         </div>
         <div>
-          <h3>Our vision</h3>
-          <p>To be the trusted partner of choice for organizations seeking transformative
-             project management and business consulting services. We envision a future where
-             every client achieves their full potential through strategic collaboration and
-             expert guidance.</p>
-          <p>We continuously evolve our capabilities to stay ahead of industry trends and
-             deliver solutions that create lasting value.</p>
+          <h3>How we work</h3>
+          <p>We start by finding out where the work actually leaks — in a process, in a
+             handover, in a number nobody owns. Then we fix that, measure whether it
+             moved, and leave the method behind us.</p>
         </div>
       </div>`,
   })}
 
   ${sekce({
-    stitek: 'Values',
+    stitek: 'Principles',
     nadpis: 'What we hold ourselves to',
     obsah: `<dl class="hodnoty">${HODNOTY.map(([h, p]) =>
       `<div><dt>${h}</dt><dd>${p}</dd></div>`).join('')}</dl>`,
   })}
 
   ${sekce({
-    stitek: 'The team',
-    nadpis: 'Who you will be working with',
+    stitek: 'Who you work with',
     obsah: `<div class="tym">${TYM.map(c => `
       <article class="clen">
         ${c.obrazek ? `<img src="/images/${c.obrazek}" alt="${c.jmeno}" loading="lazy" width="640" height="640">` : ''}
@@ -232,33 +215,22 @@ function oNas() {
           <p class="role">${c.role}</p>
           <p>${text(c.popis)}</p>
         </div>
-      </article>`).join('')}</div>`,
+      </article>`).join('')}</div>
+      <p class="pozn-tymu">Larger engagements are staffed with partner consultants we
+         have worked with before. You will know who is on your project, by name, before
+         they start.</p>`,
     trida: 'sekce-tym',
   })}
 
-  ${sekce({
-    stitek: 'How we start',
-    nadpis: 'Our approach',
-    obsah: `
-      <div class="dvojice">
-        <div><h3>Understanding first</h3><p>We begin every engagement with a thorough
-          understanding of your needs, challenges, and objectives. This collaborative
-          approach ensures our solutions are aligned with your goals.</p></div>
-        <div><h3>Partnership opportunities</h3><p>We work both independently and in
-          cooperation with larger organizations to deliver comprehensive solutions that
-          leverage our combined expertise and resources.</p></div>
-      </div>`,
-  })}
-
   ${vyzva('Have a question about your project?',
-    `We'd love to hear about it. Most conversations start with a short call and a frank
-     assessment of what is and isn't realistic.`,
+    `Most conversations start with a short call and a frank assessment of what is and
+     isn't realistic.`,
     '/contact/', 'Get in touch')}`;
 
   return stranka({
     url: '/about/', titulek: 'About', telo,
-    popis: `Shega Consulting: mission, values and the team behind 15+ years of project
-            management and business consulting.`,
+    popis: `Shega Consulting: a small project management and business consulting practice
+            in Prague, and the principles it works by.`,
   });
 }
 
@@ -299,10 +271,7 @@ function detailSluzby(s, i) {
     <img class="zahlavi-foto" src="/images/${s.obrazek}" alt="" width="640" height="640">
   </section>
 
-  ${sekce({
-    stitek: 'Overview',
-    obsah: `<div class="proza">${odstavce(s.popis)}</div>`,
-  })}
+  ${sekce({ stitek: 'Overview', obsah: `<div class="proza">${odstavce(s.popis)}</div>` })}
 
   ${sekce({
     stitek: 'Key benefits',
@@ -327,58 +296,136 @@ function detailSluzby(s, i) {
   });
 }
 
-function seznamProjektu() {
+// ── PBM ───────────────────────────────────────────────────────────────────
+
+function pbm() {
   const telo = `
   <section class="zahlavi uzky">
     <div class="zahlavi-text">
-      <p class="stitek">Projects</p>
-      <h1>Our projects</h1>
-      <p class="uvod">Explore our portfolio of project management and business consulting
-         engagements. Each one represents a commitment to delivering results and creating
-         lasting value for our clients.</p>
+      <p class="stitek">Methodology</p>
+      <h1>Project Business Management</h1>
+      <p class="uvod">${text(PBM.uvod)}</p>
     </div>
   </section>
 
-  ${sekce({ obsah: `<div class="mrizka tri">${PROJEKTY.map(kartaProjektu).join('')}</div>` })}
-
   ${sekce({
-    stitek: 'Under NDA',
-    nadpis: 'Confidential engagements',
-    uvod: `Some of our work cannot be published. We are happy to walk you through the
-           approach and the outcome on a call.`,
-    obsah: `<article class="duverne">
-        <h3>${DUVERNE.nazev}</h3>
-        <p>${text(DUVERNE.popis)}</p>
-        <a class="tlacitko druhy" href="/contact/">Request access</a>
-      </article>`,
+    stitek: 'Chapters',
+    uvod: PBM.pozn,
+    obsah: `<div class="mrizka dve">${PBM.kapitoly.map(kartaKapitoly).join('')}</div>`,
   })}
 
-  ${vyzva('Start your next project',
-    `Let's discuss how we can help you achieve your project goals and deliver exceptional
-     results.`,
-    '/contact/', 'Get in touch')}`;
+  ${vyzva('Want it applied, not just read?',
+    `The PBM Ambassadorship is the same method brought into your own teams — the same
+     pairings, the same decision questions, your organisation.`,
+    '/services/pbm-ambassadorship/', 'PBM Ambassadorship', ['/contact/', 'Get in touch'])}`;
 
   return stranka({
-    url: '/projects/', titulek: 'Projects', telo,
-    popis: `Case studies from Shega Consulting: digital transformation, supply chain
-            optimization, restructuring and non-profit performance.`,
+    url: '/pbm/', titulek: 'PBM', telo,
+    popis: `Project Business Management: the grid of fifty-four nodes, the Marco Polo
+            Protocol, and the chapters that follow.`,
   });
 }
 
-function detailProjektu(p) {
-  const blok = b => `
-        ${b.h ? `<h2>${b.h}</h2>` : ''}
-        ${odstavce(b.p)}
-        ${b.seznam ? `<ul class="proza-seznam">${b.seznam.map(s => `<li>${text(s)}</li>`).join('')}</ul>` : ''}`;
+// Marco Polo. Text je prepsany doslova, takze sazba musi slouzit cteni a nic
+// k nemu nepridavat - zadne vlastni mezititulky, zadne shrnuti.
+function marcoPolo() {
+  function strana(s) {
+    const kusy = [`<h2>${s.h}</h2>`];
+    if (s.podnadpis) kusy.push(`<p class="podnadpis">${text(s.podnadpis)}</p>`);
+    if (s.citat) kusy.push(`<blockquote class="deck-citat">${s.citat}</blockquote>`);
+    if (s.p) kusy.push(odstavce(s.p));
+    if (s.trojice) kusy.push(`<div class="trojice">${s.trojice.map(([a, b, c]) =>
+      `<div><h3>${a}</h3><p>${text(b)}</p>${c ? `<p class="role">${c}</p>` : ''}</div>`).join('')}</div>`);
+    if (s.body) kusy.push(`<dl class="deck-body">${s.body.map(([a, b]) =>
+      `<div><dt>${a}</dt><dd>${text(b)}</dd></div>`).join('')}</dl>`);
+    if (s.cislovane) kusy.push(`<ol class="deck-cisla">${s.cislovane.map(([a, b]) =>
+      `<li><strong>${a}:</strong> ${text(b)}</li>`).join('')}</ol>`);
+    if (s.schema) kusy.push(`<div class="deck-schema">
+        ${s.schema.map(v => `<span>${v}</span>`).join('')}
+        ${s.schemaPopis ? `<em>${s.schemaPopis}</em>` : ''}</div>`);
+    if (s.sipka) kusy.push(`<div class="deck-sipka">${s.sipka.map(v => `<span>${v}</span>`).join('')}</div>`);
+    if (s.kruh) kusy.push(`<div class="deck-kruh">${s.kruh.map(([a, b]) =>
+      `<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div>`);
+    if (s.ramecek) kusy.push(`<aside class="deck-ramecek">
+        <p class="stitek">${s.ramecek.h}</p><p>${text(s.ramecek.p)}</p></aside>`);
+    if (s.pruh) kusy.push(`<p class="deck-pruh">${text(s.pruh)}</p>`);
+    if (s.zaver) kusy.push(`<p class="deck-zaver">${s.zaver}</p>`);
+    return `<section class="deck-strana">${kusy.join('\n        ')}</section>`;
+  }
 
   const telo = `
   <section class="zahlavi uzky">
     <div class="zahlavi-text">
-      <p class="stitek"><a href="/projects/">Projects</a></p>
+      <p class="stitek"><a href="/pbm/">PBM · Chapter 02</a></p>
+      <h1>${MARCO.nazev}</h1>
+      <p class="uvod">${MARCO.podnazev}</p>
+      <p class="deck-lede">${MARCO.lede}</p>
+    </div>
+  </section>
+
+  <div class="deck">
+    ${MARCO.strany.map(strana).join('\n    ')}
+  </div>
+
+  ${vyzva('The next chapters',
+    `PBM is written up chapter by chapter. The grid is published; the rest follow as
+     they are finished.`,
+    '/pbm/', 'Back to PBM', ['/contact/', 'Get in touch'])}`;
+
+  return stranka({
+    url: '/pbm/marco-polo/', titulek: MARCO.nazev, telo,
+    popis: `${MARCO.podnazev}. ${MARCO.lede}`,
+  });
+}
+
+// ── Prace ─────────────────────────────────────────────────────────────────
+
+function seznamPrace() {
+  const telo = `
+  <section class="zahlavi uzky">
+    <div class="zahlavi-text">
+      <p class="stitek">Work</p>
+      <h1>Things you can open</h1>
+      <p class="uvod">Not a portfolio of logos. Two pieces of work that exist, that can
+         be opened in a browser, and whose numbers can be checked.</p>
+    </div>
+  </section>
+
+  ${sekce({ obsah: `<div class="mrizka dve">${PRACE.map(kartaPrace).join('')}</div>` })}
+
+  ${sekce({
+    stitek: 'Under NDA',
+    nadpis: 'The rest',
+    uvod: `Most consulting work cannot be published — client names, numbers and documents
+           stay where they belong. We are happy to walk you through an engagement and its
+           outcome on a call.`,
+  })}
+
+  ${vyzva('Start your next project',
+    `Let's discuss how we can help you achieve your project goals and deliver results you
+     can measure.`,
+    '/contact/', 'Get in touch')}`;
+
+  return stranka({
+    url: '/work/', titulek: 'Work', telo,
+    popis: `Work from Shega Consulting: the Wokáč point-of-sale and operations system, and
+            the PBM methodology.`,
+  });
+}
+
+function detailPrace(p) {
+  const blok = b => `
+        ${b.h ? `<h2>${b.h}</h2>` : ''}
+        ${odstavce(b.p)}`;
+
+  const telo = `
+  <section class="zahlavi uzky">
+    <div class="zahlavi-text">
+      <p class="stitek"><a href="/work/">Work</a></p>
       <h1>${p.nazev}</h1>
       <dl class="fakta">
         <div><dt>Client</dt><dd>${p.klient}</dd></div>
-        <div><dt>Completed</dt><dd>${p.dokonceno}</dd></div>
+        <div><dt>Status</dt><dd>${p.dokonceno}</dd></div>
         <div><dt>Focus</dt><dd>${p.obor}</dd></div>
       </dl>
     </div>
@@ -388,80 +435,22 @@ function detailProjektu(p) {
     <img src="/images/${p.obrazek}" alt="${p.obrazekPopis || ''}" width="1097" height="558">
   </figure>
 
-  ${p.vysledky ? `
-  <section class="cisla">
-    <div class="cisla-obsah">
-      ${p.vysledky.map(([c, t]) => `<div><strong>${c}</strong><span>${t}</span></div>`).join('')}
-    </div>
-  </section>` : ''}
+  ${sekce({ stitek: 'Overview', obsah: `<div class="proza">${p.text.map(blok).join('\n')}</div>` })}
 
-  ${sekce({
-    stitek: 'Overview',
-    obsah: `<div class="proza">${p.text.map(blok).join('\n')}</div>`,
-  })}
+  ${p.odkaz ? sekce({
+    stitek: 'See for yourself',
+    obsah: `<a class="dalsi" href="${p.odkaz}">
+        <span>${p.odkazPopisek}</span>
+        <strong>${p.odkaz.replace(/^https?:\/\//, '')}</strong>
+      </a>`,
+  }) : ''}
 
   ${vyzva('Interested in similar results?',
-    `Let's discuss how we can help you achieve your project goals with our proven
-     expertise.`,
-    '/contact/', 'Start a conversation', ['/projects/', 'Other projects'])}`;
+    `Let's discuss what the same approach would mean for your organisation.`,
+    '/contact/', 'Start a conversation', ['/work/', 'Other work'])}`;
 
   return stranka({
-    url: `/projects/${p.slug}/`, titulek: p.nazev, telo,
-    popis: text(p.kratky),
-  });
-}
-
-function kariera() {
-  const telo = `
-  <section class="zahlavi">
-    <div class="zahlavi-text">
-      <p class="stitek">Careers</p>
-      <h1>Join our team</h1>
-      <p class="uvod">Build your career with a team dedicated to excellence in project
-         management and business consulting. We offer opportunities for growth,
-         collaboration, and meaningful impact.</p>
-    </div>
-    <img class="zahlavi-foto" src="/images/office.png" alt="" width="576" height="768">
-  </section>
-
-  ${sekce({
-    stitek: 'Why us',
-    nadpis: 'We invest in our people',
-    obsah: `
-      <div class="mrizka tri">
-        <div class="duvod"><h3>Challenging projects</h3><p>Work on diverse, complex projects
-          that push your skills and expand your expertise across industries.</p></div>
-        <div class="duvod"><h3>Career growth</h3><p>Clear pathways for advancement with
-          mentorship, training, and opportunities to lead.</p></div>
-        <div class="duvod"><h3>Collaborative culture</h3><p>A supportive team that values
-          diverse perspectives and collaborative problem-solving.</p></div>
-      </div>`,
-  })}
-
-  ${sekce({
-    stitek: 'Roles',
-    nadpis: 'Roles we hire for',
-    uvod: `We have no open application deadline running at the moment. These are the roles we
-           recruit for — if one of them is you, write to us anyway and we will keep your
-           profile on file.`,
-    obsah: `<div class="pozice">${POZICE.map(p => `
-        <article>
-          <h3>${p.nazev}</h3>
-          <p class="meta">${p.misto} · ${p.uvazek}${p.lhuta ? ` · apply by ${p.lhuta}` : ''}</p>
-          <p>${text(p.popis)}</p>
-        </article>`).join('')}</div>`,
-  })}
-
-  ${vyzva('Partnership opportunities',
-    `We collaborate with larger organizations to deliver comprehensive solutions and expand
-     our team capabilities. If you are interested in partnership or joint hiring
-     initiatives, we'd love to hear from you.`,
-    '/contact/', 'Discuss partnership')}`;
-
-  return stranka({
-    url: '/careers/', titulek: 'Careers', telo,
-    popis: `Careers at Shega Consulting: the roles we recruit for and how to reach us about
-            partnership and joint hiring.`,
+    url: `/work/${p.slug}/`, titulek: p.nazev, telo, popis: text(p.kratky),
   });
 }
 
@@ -491,7 +480,7 @@ function kontakt() {
         <li>Request a consultation or proposal</li>
         <li>Inquire about partnership opportunities</li>
         <li>Learn more about our services</li>
-        <li>Ask about career opportunities</li>
+        <li>Ask about the PBM methodology</li>
       </ul>
     </div>
 
@@ -518,6 +507,7 @@ function kontakt() {
             <option value="">Please choose…</option>
             <option>Project management consulting</option>
             <option>Business strategy consulting</option>
+            <option>The PBM methodology</option>
             <option>General company information</option>
             <option>Other services</option>
           </select></label>
@@ -541,7 +531,6 @@ function kontakt() {
   });
 }
 
-// Stranka 404. GitHub Pages ji servíruje sam, kdyz lezi v korenu.
 function nenalezeno() {
   const telo = `
   <section class="zahlavi uzky">
@@ -563,17 +552,18 @@ zapis('/', domu());
 zapis('/about/', oNas());
 zapis('/services/', seznamSluzeb());
 SLUZBY.forEach((s, i) => zapis(`/services/${s.slug}/`, detailSluzby(s, i)));
-zapis('/projects/', seznamProjektu());
-PROJEKTY.filter(p => p.detail).forEach(p => zapis(`/projects/${p.slug}/`, detailProjektu(p)));
-zapis('/careers/', kariera());
+zapis('/pbm/', pbm());
+zapis('/pbm/marco-polo/', marcoPolo());
+zapis('/work/', seznamPrace());
+PRACE.forEach(p => zapis(`/work/${p.slug}/`, detailPrace(p)));
 zapis('/contact/', kontakt());
 fs.writeFileSync(path.join(KOREN, '404.html'), nenalezeno(), 'utf8');
 console.log('  /404.html');
 
 // Mapa webu pro vyhledavace. Bez ni Google nove adresy hleda tydny.
-const adresy = ['/', '/about/', '/services/', '/projects/', '/careers/', '/contact/']
+const adresy = ['/', '/about/', '/services/', '/pbm/', '/pbm/marco-polo/', '/work/', '/contact/']
   .concat(SLUZBY.map(s => `/services/${s.slug}/`))
-  .concat(PROJEKTY.filter(p => p.detail).map(p => `/projects/${p.slug}/`));
+  .concat(PRACE.map(p => `/work/${p.slug}/`));
 const dnes = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(KOREN, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

@@ -7,7 +7,7 @@ const { FIRMA, MENU } = require('./obsah');
 
 // Verze u stylu. Prohlizec si CSS drzi v pameti i tyden; bez tohohle cisla by
 // uzivatel po zmene designu koukal na stary web a myslel si, ze se nic nestalo.
-const VERZE = '1';
+const VERZE = '2';
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

@@ -1,14 +1,21 @@
 // ── Obsah webu ────────────────────────────────────────────────────────────
 // Vsechna slova webu stoji tady, HTML se z toho generuje (build.js). Duvod je
-// prosty: text se meni casto, sablona skoro nikdy. Kdyz by obojí bylo v jednom
+// prosty: text se meni casto, sablona skoro nikdy. Kdyby bylo oboji v jednom
 // souboru, kazda oprava preklepu znamena prohrabavat se znackami.
 //
 // Web je anglicky, protoze Shega Consulting mluvi na zahranicni klienty.
 // Komentare jsou cesky jako ve zbytku repozitaru.
+//
+// POZOR na to, co se sem pise. Puvodni wixovy web mel tym ze sablony (Mark
+// Jensen, Sarah Chen, David Lee), citat od neexistujici "Principal Consultant"
+// a cisla 50+ klientu / 95 % uspesnost. Nic z toho se neda dolozit a na
+// konzultantskem webu je vymysleny tym nejdrazsi lez, jakou muzete mit -
+// staci jeden klient, ktery si jmena vygoogli. Vsechno to odesld 26. 12. 2026.
+// Co sem pribude, musi jit ukazat.
 
 const FIRMA = {
   nazev: 'Shega Consulting',
-  claim: 'Delivering excellence in project management and business consulting solutions.',
+  claim: 'Project management and business consulting from Prague.',
   zalozeno: 'EST. 2010',
   email: 'shega.consulting.ltd@gmail.com',
   telefon: '+420 604 962 398',
@@ -23,8 +30,8 @@ const MENU = [
   { url: '/',          titulek: 'Home' },
   { url: '/about/',    titulek: 'About' },
   { url: '/services/', titulek: 'Services' },
-  { url: '/projects/', titulek: 'Projects' },
-  { url: '/careers/',  titulek: 'Careers' },
+  { url: '/pbm/',      titulek: 'PBM' },
+  { url: '/work/',     titulek: 'Work' },
   { url: '/contact/',  titulek: 'Contact' },
 ];
 
@@ -38,19 +45,17 @@ const SLUZBY = [
     claim: 'Promoting collaborative B2B project success in diverse industries.',
     obrazek: 'boardroom.png',
     popis: [
-      `Our Project Business Management Ambassadorship program is designed for organizations
-       seeking to enhance their B2B project outcomes through strategic guidance and
-       collaborative leadership. We embed experienced project management and business
-       consultants within your teams to foster best practices, streamline communication,
-       and drive successful project delivery.`,
-      `This service focuses on bridging the gap between project execution and strategic
-       business objectives, ensuring alignment and maximizing value across all
-       stakeholders. We act as an extension of your leadership, advocating for efficient
-       processes and sustainable growth.`,
+      `An ambassadorship means working inside your teams rather than next to them:
+       sitting in the reviews, writing the decisions down, and keeping the project
+       honest about where it actually stands. The aim is to close the gap between
+       what a project reports and what it delivers.`,
+      `It is the service closest to the PBM methodology — the same six team pairings
+       and the same decision questions, applied to your organisation instead of to a
+       grid on a screen.`,
     ],
-    prinosy: ['Enhanced project success rates', 'Improved B2B collaboration',
-      'Strategic alignment of projects', 'Expert guidance and mentorship',
-      'Sustainable process improvements', 'Risk mitigation'],
+    prinosy: ['Decisions written down, not assumed', 'Honest project status',
+      'Stronger B2B collaboration', 'Mentorship for your project leads',
+      'Risks named early', 'Process that outlives the engagement'],
   },
   {
     slug: 'strategic-planning',
@@ -59,14 +64,13 @@ const SLUZBY = [
     claim: 'Crafting clear roadmaps for business growth and sustainable success.',
     obrazek: 'plans.png',
     popis: [
-      `We partner with clients to define their vision, set measurable goals, and develop
-       actionable strategies. Our comprehensive approach ensures seamless execution,
-       continuous monitoring of progress, and agile adaptation to market dynamics, driving
-       long-term organizational success.`,
+      `We define the vision with you, set goals that can be measured, and turn them
+       into a plan somebody can actually follow on a Monday morning. Then we stay
+       through execution — a roadmap nobody owns is a document, not a strategy.`,
     ],
-    prinosy: ['Clear strategic direction', 'Improved decision-making',
-      'Enhanced competitive advantage', 'Measurable business growth',
-      'Efficient resource allocation'],
+    prinosy: ['Clear strategic direction', 'Decisions made with evidence',
+      'Measurable goals', 'A plan the team can follow',
+      'Regular, unsentimental progress reviews'],
   },
   {
     slug: 'pmo-setup',
@@ -75,14 +79,14 @@ const SLUZBY = [
     claim: 'Building and refining efficient project delivery frameworks.',
     obrazek: 'process.png',
     popis: [
-      `Whether establishing a new PMO from scratch or optimizing an existing one, we provide
-       expert guidance in governance, processes, tools, and training. Our objective is to
-       elevate project success rates, standardize methodologies, and boost overall
-       organizational efficiency.`,
+      `Whether you are establishing a PMO from scratch or repairing one that has
+       become a reporting machine, we work on governance, process, tooling, and
+       training. The test of a good PMO is simple: do project managers come to it for
+       help, or only to file reports?`,
     ],
-    prinosy: ['Standardized project processes', 'Increased project success rates',
-      'Better resource utilization', 'Improved project visibility and reporting',
-      'Reduced project risks'],
+    prinosy: ['Standardised delivery process', 'Visibility without reporting theatre',
+      'Better use of scarce people', 'Risks visible while they are still cheap',
+      'Tooling that fits the organisation'],
   },
   {
     slug: 'change-management',
@@ -91,252 +95,254 @@ const SLUZBY = [
     claim: 'Guiding organizations through successful and sustainable transitions.',
     obrazek: 'desk.png',
     popis: [
-      `Navigating significant organizational change can be complex. We offer tailored change
-       management strategies, robust stakeholder engagement plans, effective communication
-       frameworks, and targeted training programs to ensure smooth adoption of new
-       initiatives, technologies, and cultural shifts.`,
+      `Most change programmes fail on people, not on technology. We work on
+       stakeholder engagement, communication that says what is really happening, and
+       training that reaches the people who have to do the work differently tomorrow.`,
     ],
-    prinosy: ['Reduced resistance to change', 'Faster adoption of new systems',
-      'Sustained behavioral change', 'Engaged and empowered workforce',
-      'Minimized disruption'],
+    prinosy: ['Less resistance, earlier', 'Faster adoption of new systems',
+      'Change that survives the launch party', 'An informed workforce',
+      'Minimised disruption to operations'],
   },
 ];
 
-// Projekty. "detail: false" znamena, ze karta nikam nevede - na Wixu takove
-// taky byly a vymyslet jim obsah by bylo lhani.
-const PROJEKTY = [
-  {
-    slug: 'innovation-journey',
-    nazev: 'Navigating the Innovation Journey',
-    klient: 'Retail Innovations Inc.',
-    dokonceno: 'August 2023',
-    obor: 'Digital Transformation Strategy',
-    kratky: `Navigating the Innovation Journey: challenges and opportunities on the road
-             through digital transformation.`,
-    obrazek: 'innovation-journey.jpg',
-    obrazekPopis: 'Roadmap of challenges, suggested approaches and benefits of digital transformation',
-    detail: true,
-    text: [
-      { h: null, p: [
-        `Every business embarking on a digital transformation faces a unique journey — one
-         marked by complexity, discovery, and opportunity. The digital era presents an
-         environment where established paths are often obscured by rapid change, and
-         organizations must chart their own course through unfamiliar territory.`,
-        `Digital transformation is a powerful catalyst for innovation, but it also introduces
-         significant challenges. Without a clear strategy and careful execution,
-         organizations can find themselves overwhelmed by the pace of change. The path to
-         meaningful growth and innovation is rarely straightforward; it demands adaptability,
-         vision, and a comprehensive approach that looks beyond technology alone.`,
-        `Success in digital transformation is never purely a technical matter. While
-         technology is a fundamental component, focusing solely on technical solutions can
-         cause organizations to overlook the human and strategic elements that are equally
-         crucial. Many initiatives falter not because of the technology itself, but due to a
-         lack of alignment with the company's broader mission and values.`,
-        `The insights and strategies explored here are designed to help business leaders
-         confidently navigate the challenges of digital transformation. With clarity and
-         purpose, we set out on this journey together — exploring the importance, challenges,
-         and strategies that define the digital transformation landscape and shape the
-         organizations of tomorrow.`,
-      ] },
-      { h: 'The landscape of digital transformation initiatives', p: [
-        `The landscape of digital transformation is dynamic and multifaceted, evolving
-         alongside the latest technological advancements. It is reshaping industries and
-         revolutionizing the way businesses operate.`,
-        `Automation is streamlining processes across sectors. In automotive and manufacturing,
-         automation has transformed assembly lines — boosting efficiency, consistency, and
-         productivity while reducing labor costs.`,
-        `Data analytics is redefining how organizations make decisions. In retail and
-         marketing, predictive analytics enables businesses to forecast demand, personalize
-         marketing, and optimize inventory, all of which can drive revenue and enhance
-         customer satisfaction.`,
-        `Cloud computing provides scalability and flexibility, reducing the need for physical
-         infrastructure. In healthcare, cloud solutions enable secure patient data
-         management, seamless access to records, and improved care coordination.`,
-        `Cybersecurity is more vital than ever, especially in finance, where safeguarding
-         customer data and regulatory compliance are top priorities.`,
-      ], seznam: [
-        `IoT devices are transforming industries like construction, where real-time
-         monitoring and safety management are becoming the norm, blurring the lines between
-         the physical and digital worlds.`,
-        `Artificial intelligence fuels intelligent automation, predictive maintenance, and
-         enhanced customer support through chatbots across multiple sectors.`,
-        `Virtual and augmented reality are enriching industries such as travel, where agencies
-         now offer immersive destination previews, creating engaging customer experiences.`,
-      ] },
-      { h: 'Emerging trends', p: [
-        `Digital collaboration platforms foster remote teamwork and organizational cohesion.
-         Blockchain technology builds trust and transparency in a decentralized economy. Edge
-         computing delivers real-time insights and faster decision-making. User experience
-         design ensures technology is accessible, intuitive, and engaging. Sustainable
-         technologies — from green data centers to e-waste management — align digital
-         strategies with environmental responsibility.`,
-        `Regulatory compliance and governance are foundational, ensuring all initiatives align
-         with ethical, legal, and societal standards. They serve as the guiding framework for
-         responsible innovation.`,
-        `Together, these elements form a rich mosaic that is transforming industries and
-         steering them toward a thriving digital future. The key to success lies in navigating
-         this evolving landscape with clear vision, purposeful strategy, and a commitment to
-         aligning technology with core business objectives.`,
-      ] },
-      { h: 'Looking ahead', p: [
-        `As we continue to explore the intricacies of digital transformation, we adopt a
-         practical, analytical perspective — examining the real-world benefits, challenges,
-         and strategies that drive successful initiatives. Our goal is to empower your
-         organization to embrace change, overcome obstacles, and unlock new opportunities in a
-         rapidly evolving digital world.`,
-      ] },
-    ],
-  },
-  {
-    slug: 'digital-transformation-retail',
-    nazev: 'Digital Transformation Strategy',
-    klient: 'Retail Innovations Inc.',
-    dokonceno: 'August 2023',
-    obor: 'Strategy',
-    kratky: `Developed a comprehensive digital strategy and implementation roadmap for a
-             national retail chain.`,
-    obrazek: 'building.png',
-    obrazekPopis: 'Office building at sunset',
-    detail: true,
-    text: [
-      { h: null, p: [
-        `Our team conducted a thorough analysis of the client's existing IT infrastructure,
-         business processes, and market position. We then designed a multi-year digital
-         transformation strategy, focusing on e-commerce enhancement, customer experience
-         optimization, and data analytics integration.`,
-        `The project included a phased implementation plan, technology stack recommendations,
-         and change management support, leading to a projected 15% increase in online sales
-         within the first year.`,
-      ] },
-    ],
-  },
-  {
-    slug: 'supply-chain-manufacturing',
-    nazev: 'Supply Chain Optimization for Manufacturing',
-    klient: 'Global Manufacturing Solutions',
-    dokonceno: 'January 2025',
-    obor: 'Operations',
-    kratky: `Streamlined logistics and inventory management processes for a large-scale
-             manufacturing client, reducing operational costs.`,
-    obrazek: 'warehouse.png',
-    obrazekPopis: 'Stock-taking in a distribution warehouse',
-    detail: true,
-    vysledky: [['20%', 'lower operational costs'], ['10%', 'faster delivery times']],
-    text: [
-      { h: null, p: [
-        `We partnered with Global Manufacturing Solutions to identify inefficiencies in their
-         global supply chain. Our consultants implemented advanced inventory tracking systems,
-         optimized warehousing strategies, and renegotiated key supplier contracts.`,
-        `This initiative resulted in a 20% reduction in overall operational costs, a 10%
-         improvement in delivery times, and enhanced supply chain resilience against market
-         fluctuations.`,
-      ] },
-    ],
-  },
-  {
-    slug: null,
-    nazev: 'Organizational Restructuring & Change Management',
-    klient: 'Growth Dynamics Ltd.',
-    dokonceno: 'March 2024',
-    obor: 'Change',
-    kratky: `Facilitated a major organizational restructuring for a mid-sized professional
-             services firm to improve agility and efficiency.`,
-    detail: false,
-  },
-  {
-    slug: null,
-    nazev: 'Financial Performance Improvement for Non-Profit',
-    klient: 'Community Impact Foundation',
-    dokonceno: 'June 2023',
-    obor: 'Finance',
-    kratky: `Identified critical cost-saving opportunities and revenue diversification
-             strategies for a community-focused non-profit organization.`,
-    detail: false,
-  },
-];
-
-// Duverny projekt - na Wixu mel tlacitko "Request Access", ktere nikam nevedlo.
-// Tady vede na kontakt, protoze o pristup se nekde zazadat musi.
-const DUVERNE = {
-  nazev: 'Market Entry Strategy — APAC Region',
-  popis: `Provided strategic guidance for a tech startup's successful expansion into key
-          Asia-Pacific markets. Details of this engagement are covered by a confidentiality
-          agreement; we are happy to walk you through the approach on a call.`,
+// ── PBM ───────────────────────────────────────────────────────────────────
+// Project Business Management. Stranka je zamerne skoro prazdna - obsah se
+// bude doplnovat. Co na ni stoji, musi platit uz ted; "coming soon" u
+// vsech bodu by rikalo, ze metodika neexistuje, a to neni pravda: mrizka
+// bezi a da se otevrit.
+const PBM = {
+  uvod: `Project Business Management is the methodology behind most of this practice.
+         It is not a certification and not a framework to adopt wholesale — it is a
+         way of making the decisions in a project visible, so that a team can see
+         where it stands without being told.`,
+  pozn: `The methodology is written up chapter by chapter. Two are listed below;
+         the rest follow as they are finished.`,
+  // Kapitoly, ne pilire. Zadna z nich neni "to hlavni" - jsou to kusy jedne
+  // vetsi veci a budou pribyvat, takze stranka musi snest i desatou polozku.
+  kapitoly: [
+    {
+      cislo: '01',
+      nazev: 'The Grid',
+      stav: 'Published',
+      kratky: 'Fifty-four nodes across six team pairings.',
+      popis: `Every node carries the questions that pairing has to answer and the
+              criteria for calling it finished. A node is shaded by how far it has
+              got: just started, progressing, finalised — so the state of a programme
+              is one glance, not one more status meeting.`,
+      odkaz: 'https://motolmixfusion.cz/pbm/',
+      odkazPopisek: 'Open the grid',
+    },
+    {
+      cislo: '02',
+      nazev: 'The Marco Polo Protocol',
+      stav: 'Published',
+      kratky: 'Timeless principles for navigating the modern enterprise.',
+      popis: `Ethics, trust and vision read as strategic capital rather than as
+              virtues — the sword, the shield and the guide of an expedition that
+              happens to be a business. Deliberately not one of the mainstream
+              chapters.`,
+      odkaz: '/pbm/marco-polo/',
+      odkazPopisek: 'Read the chapter',
+    },
+  ],
 };
 
+// ── Marco Polo Protocol ───────────────────────────────────────────────────
+// Prepsano doslova z autorova dokumentu (11 stran, prosinec 2026). Nic se
+// neprekladalo ani neprerovnavalo - kdyz si ctenar otevre original, musi najit
+// tataz slova. Kazdy oddil odpovida jedne strane.
+const MARCO = {
+  nazev: 'The Marco Polo Protocol',
+  podnazev: 'Timeless Principles for Navigating the Modern Enterprise',
+  lede: 'A reading deck on Ethics, Trust, and Vision as Strategic Capital.',
+  strany: [
+    {
+      h: 'The Territory Has Changed, The Survival Kit Has Not',
+      p: [`Global business is an expedition into uncertainty. To navigate complex
+           markets and forge lasting alliances, executives often rely on capital and
+           legal frameworks. However, the most durable assets are intangible.`],
+      ramecek: {
+        h: 'Key insight',
+        p: `We are applying the wisdom of the explorer Marco Polo to modern strategy.
+            The core premise: “Soft skills” like ethics and trust are actually “hard
+            assets”—swords and shields necessary for profitability.`,
+      },
+    },
+    {
+      h: 'Three Instruments for the Strategic Arsenal',
+      trojice: [
+        ['The Sword', 'Truth & Business Ethics', 'The Tool of Action'],
+        ['The Shield', 'Trust & Strategic Assets', 'The Tool of Defense'],
+        ['The Guide', 'Faith & Shared Vision', 'The Tool of Direction'],
+      ],
+      p: [`These are not abstract virtues, but practical mechanisms for sustainable
+           success, reduced friction, and growth.`],
+    },
+    {
+      h: 'Truth is an Active Weapon, Not a Passive Virtue',
+      citat: '“With truth as my sword.”',
+      body: [
+        ['Honesty & Transparency', 'These are the blade. In a market full of noise, clarity is a differentiator.'],
+        ['Integrity', 'This is the hilt. It provides the grip required to wield the weapon effectively.'],
+      ],
+    },
+    {
+      h: 'The Economic Value of Credibility',
+      podnadpis: 'Business Ethics is the Foundation',
+      cislovane: [
+        ['Credibility', 'Ethical practices are the fastest route to building credibility.'],
+        ['Sustainability', 'Short-term wins through deception are possible, but sustainable success requires the foundation of fairness.'],
+        ['Stakeholder Buy-in', 'Businesses that prioritize truth are statistically more likely to gain the long-term backing of partners and stakeholders.'],
+      ],
+      schema: ['Long-term Profitability', 'Fairness', 'Credibility & Truth'],
+      schemaPopis: 'Sustainable Growth',
+    },
+    {
+      h: 'Trust is the Ultimate Risk Mitigation Strategy',
+      citat: '“The trust of my hosts as my shield.”',
+      body: [
+        ['Protection', 'Trust acts as a protective shield against market volatility and inevitable misunderstandings.'],
+        ['Resilience', 'When contracts are stressed, trust is what prevents the alliance from fracturing.'],
+      ],
+    },
+    {
+      h: 'Reducing the Friction of Commerce',
+      podnadpis: 'Trust is not just a warm feeling; it is a Strategic Asset.',
+      trojice: [
+        ['Smoother Negotiations', 'High trust reduces the need for excessive legal policing.', ''],
+        ['Stronger Alliances', 'Trust fosters a depth of partnership that written contracts cannot emulate.', ''],
+        ['Mutual Respect', 'The currency that allows for faster decision-making.', ''],
+      ],
+      pruh: 'In business, trust reduces friction and enhances cooperation.',
+    },
+    {
+      h: 'Vision Aligns Incentives and Direction',
+      citat: '“Faith as our guide, we shall both reap the rewards of our endeavors.”',
+      body: [
+        ['The Compass', '‘Faith’ in a business context is the unwavering belief in a Shared Vision.'],
+        ['Alignment', 'Success requires that partners, clients, and stakeholders are all moving toward common interests.'],
+      ],
+    },
+    {
+      h: 'The Architecture of the Win-Win Scenario',
+      podnadpis: 'Shared Vision and Mutual Benefits.',
+      sipka: ['Our Interests', 'Partner Interests', 'Alignment of Incentives', 'Mutual Rewards'],
+      p: [`When goals are aligned, we create an ecosystem where all participants
+           benefit. This alignment is the engine that drives growth and innovation.`],
+    },
+    {
+      h: 'The Ecosystem of Sustainable Success',
+      kruh: [
+        ['Establish Relationship', 'Truth'],
+        ['Protect Relationship', 'Trust'],
+        ['Propel Relationship', 'Vision'],
+      ],
+      p: [`A successful enterprise requires the simultaneous application of all three.
+           Truth builds the Trust that allows us to follow the Guide.`],
+    },
+    {
+      h: 'Navigate with Purpose',
+      p: [`The tools for the modern executive are the same as those of the ancient
+           explorer. In an era of technological disruption, the human elements of
+           business—Integrity, Trust, and Alignment—remain the only true constants.`],
+      zaver: 'Truth as sword. Trust as shield. Faith as guide.',
+    },
+  ],
+};
+
+// ── Prace ─────────────────────────────────────────────────────────────────
+// Misto vymyslenych pripadovych studii (Retail Innovations Inc. a spol.) tu
+// stoji to, co existuje a da se otevrit v prohlizeci.
+const PRACE = [
+  {
+    slug: 'wokac',
+    nazev: 'Wokáč — a point-of-sale and operations system',
+    klient: 'MotolMixFusion, Prague',
+    dokonceno: 'Running since June 2026',
+    obor: 'Build',
+    kratky: `A till that also runs the stock, the suppliers' invoices, the orders and
+             the Czech tax reporting — built for one restaurant and in daily use.`,
+    obrazek: 'process.png',
+    obrazekPopis: 'Process notes on a meeting table',
+    odkaz: 'https://motolmixfusion.cz/wokac/',
+    odkazPopisek: 'See the system',
+    text: [
+      { h: null, p: [
+        `A small restaurant does not have an IT department, and the software sold to
+         it usually solves one tenth of its day: taking money. The rest — what came in
+         from which supplier, what a dish actually costs, which order nobody has
+         picked up, what the tax office needs by law — stays in notebooks and in
+         somebody's head.`,
+        `Wokáč was built for one restaurant in Prague and has been in daily use since
+         June 2026. It runs in a browser, on a tablet, a phone and a computer, with no
+         installation — including on an eight-year-old Android tablet, because
+         replacing hardware is not a feature.`,
+      ] },
+      { h: 'What it covers', p: [
+        `Orders at the table, for collection and for delivery; a kitchen display;
+         stock with purchase prices, so margin is visible and not guessed; automatic
+         deduction of ingredients by recipe; a reader that takes a wholesaler's
+         invoice as text and books it item by item; barcode scanning from a phone;
+         a loyalty scheme matched from bank statements; and a client for the Czech
+         electronic sales reporting that starts in January 2027.`,
+      ] },
+      { h: 'Why it belongs on a consulting site', p: [
+        `Because it is the same discipline, written down in code instead of in a
+         deck: find where the work actually leaks, measure it, and build only what
+         changes the number. The stock module exists because draught beer was losing
+         money and nobody could say how much. The invoice reader exists because
+         typing in 23 lines from a wholesaler's invoice is how stock records die.`,
+      ] },
+    ],
+  },
+  {
+    slug: 'pbm',
+    nazev: 'PBM — the methodology and its grid',
+    klient: 'Shega Consulting',
+    dokonceno: 'In development',
+    obor: 'Methodology',
+    kratky: `Fifty-four nodes across six team pairings, each with the questions that
+             pairing has to answer and the criteria for calling it finished.`,
+    obrazek: 'plans.png',
+    obrazekPopis: 'Plans on an easel',
+    odkaz: '/pbm/',
+    odkazPopisek: 'About PBM',
+    text: [
+      { h: null, p: [
+        `Project Business Management grew out of the same question asked on every
+         engagement: who, in this project, is supposed to answer this — and how will
+         we know they have? PBM answers it by pairing the teams that have to agree,
+         and by writing down what each pairing must decide.`,
+        `The grid holds fifty-four nodes across six pairings. Each node carries its
+         decision questions and its acceptance criteria, and is shaded by how far it
+         has got: just started, progressing, finalised. It runs on a small local
+         database rather than a platform, so it can be taken into a client's room
+         without taking their data out of it.`,
+      ] },
+    ],
+  },
+];
+
+// Dragan je skutecny, zbytek tymu z wixove sablony nebyl.
 const TYM = [
   {
     jmeno: 'Dragan Segedin, M.Tech',
     role: 'Founder & Lead Consultant',
     obrazek: 'portrait-lead.png',
-    popis: `Founded Shega Consulting with a vision to transform businesses through strategic
-            project management and innovative consulting. Over 25 years of experience across
-            diverse industries, with expertise in organizational change, digital
-            transformation, and leadership development.`,
-  },
-  {
-    jmeno: 'Mark Jensen',
-    role: 'Senior Project Manager',
-    popis: `A seasoned project manager with a proven track record of delivering complex
-            projects on time and within budget. Strengths in agile methodologies, stakeholder
-            management, and risk mitigation, ensuring client success from initiation to
-            closure.`,
-  },
-  {
-    jmeno: 'Sarah Chen',
-    role: 'Business Strategy Consultant',
-    popis: `Specializes in helping businesses optimize their operations and develop robust
-            growth strategies. An analytical approach and deep understanding of market
-            dynamics enable clients to make informed decisions.`,
-  },
-  {
-    jmeno: 'David Lee',
-    role: 'Operations & HR Director',
-    popis: `Oversees internal operations and human resources. With a background in
-            organizational development, ensures a supportive and efficient work environment
-            that attracts and retains talent.`,
+    popis: `Over twenty-five years in project management and business consulting across
+            several industries, with a focus on organisational change, digital
+            transformation and getting decisions made. Founded Shega Consulting to do
+            that work directly, without the layer of account management in between.`,
   },
 ];
 
 const HODNOTY = [
-  ['Excellence', 'We strive for the highest standards in every project and interaction.'],
-  ['Integrity', 'Honesty and transparency form the foundation of our client relationships.'],
-  ['Innovation', 'We embrace creative thinking to solve complex business challenges.'],
-  ['Collaboration', 'Success comes from working together toward shared objectives.'],
+  ['Measure, don\'t guess', 'A number from the system beats an opinion in a meeting, including my own.'],
+  ['Say what is not working', 'An engagement that only confirms what you hoped is worth nothing.'],
+  ['Leave capability behind', 'If the process stops when I leave, it was not a process.'],
+  ['Small, finished pieces', 'One thing that works beats three that are nearly ready.'],
 ];
 
-// Pozice. Na Wixu visely dve s lhutou v roce 2024 - tedy davno po termnu.
-// Zustavaji jako role, ktere firma obsazuje, ale bez data: inzerat s propadlou
-// lhutou je horsi nez zadny, protoze rika, ze se o web nikdo nestara.
-// Az bude nabor skutecne otevreny, staci doplnit "lhuta" a je to zpatky inzerat.
-const POZICE = [
-  {
-    nazev: 'Senior Project Manager',
-    misto: 'Addis Ababa, Ethiopia',
-    uvazek: 'Full-time',
-    lhuta: null,
-    popis: `Lead and manage complex project portfolios from initiation to closure, ensuring
-            successful delivery within scope, budget, and timeline. The role involves
-            strategic planning, stakeholder communication, risk management, and team
-            leadership for key client engagements.`,
-  },
-  {
-    nazev: 'Business Analyst',
-    misto: 'Remote (Ethiopia)',
-    uvazek: 'Full-time',
-    lhuta: null,
-    popis: `Work closely with clients to understand their business needs, analyze processes,
-            and identify opportunities for improvement. Develop detailed requirements and
-            functional specifications, and support the implementation of strategic solutions.
-            This role bridges the gap between business objectives and technical solutions.`,
-  },
-];
+const CISLA = [];
 
-const CISLA = [
-  ['50+', 'clients served'],
-  ['100+', 'projects delivered'],
-  ['95%', 'success rate'],
-  ['15+', 'years of experience'],
-];
-
-module.exports = { FIRMA, MENU, SLUZBY, PROJEKTY, DUVERNE, TYM, HODNOTY, POZICE, CISLA };
+module.exports = { FIRMA, MENU, SLUZBY, PBM, MARCO, PRACE, TYM, HODNOTY, CISLA };

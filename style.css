@@ -530,3 +530,118 @@ button.tlacitko { cursor: pointer; font-size: .9rem; justify-self: start; }
   display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between;
   font-family: var(--display); font-size: .8rem; color: var(--muted);
 }
+
+/* ── Kapitola PBM (Marco Polo) ─────────────────────────────────────────────
+   Text je prepsany doslova z autorova dokumentu, takze sazba ma slouzit
+   cteni a nic k nemu nepridavat. Z puvodnich ilustraci zustaly jen ty, ktere
+   nesou poradi nebo vztah (retez, kruh) - prekreslene typografii, ne obrazkem,
+   protoze obrazek by se tvaril jako original. */
+
+.deck-lede {
+  font-family: var(--display); font-size: .82rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); margin-top: 1.2rem;
+}
+
+.deck {
+  max-width: var(--sirka); margin: 0 auto;
+  padding: var(--mezera) clamp(1rem, 4vw, 2.5rem) 0;
+  display: grid; gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.deck-strana {
+  max-width: 60rem; padding-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+.deck-strana:first-child { border-top: 0; padding-top: 0; }
+.deck-strana h2 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.95rem); max-width: 26ch; }
+.deck-strana > p { max-width: 62ch; }
+.deck-strana .podnadpis {
+  font-family: var(--display); font-size: 1.05rem; color: var(--muted);
+  margin-top: -.4rem; margin-bottom: 1.3rem;
+}
+
+.deck-citat {
+  margin: 0 0 1.4rem; padding-left: 1.1rem;
+  border-left: 3px solid var(--ember);
+  font-size: clamp(1.2rem, 1rem + .7vw, 1.55rem); font-style: italic;
+  line-height: 1.4; max-width: 34ch;
+}
+
+.deck-body { margin: 1.4rem 0 0; display: grid; gap: 1.3rem; max-width: 58rem; }
+.deck-body div { display: grid; gap: .25rem; }
+.deck-body dt { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.deck-body dd { margin: 0; color: var(--muted); max-width: 60ch; }
+
+.deck-cisla {
+  list-style: none; counter-reset: deck; padding: 0;
+  margin: 1.4rem 0 0; display: grid; gap: 1rem; max-width: 58rem;
+}
+.deck-cisla li { counter-increment: deck; padding-left: 2.4rem; position: relative; color: var(--muted); }
+.deck-cisla li strong { color: var(--ink); font-family: var(--display); }
+.deck-cisla li::before {
+  content: counter(deck, decimal-leading-zero);
+  position: absolute; left: 0; top: .1em;
+  font-family: var(--display); font-size: .8rem; font-weight: 700;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+
+.trojice {
+  margin: 1.6rem 0 1.4rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.4rem;
+}
+.trojice > div { border-top: 2px solid var(--accent-jemny); padding-top: .9rem; }
+.trojice h3 { margin-bottom: .3rem; }
+.trojice p { color: var(--muted); font-size: .98rem; }
+.trojice .role {
+  font-family: var(--display); font-size: .74rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ember); margin-top: .4rem;
+}
+
+/* Retez a kruh: v originale obrazek, tady poradi vyjadrene typografii. */
+.deck-schema, .deck-sipka {
+  margin: 1.5rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+  font-family: var(--display); font-size: .92rem;
+}
+.deck-schema span, .deck-sipka span {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 2px;
+  padding: .5rem .85rem;
+}
+.deck-schema span + span::before, .deck-sipka span + span::before {
+  content: '→'; color: var(--ember); margin-right: .7rem;
+}
+.deck-schema em {
+  font-style: normal; font-size: .78rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.deck-kruh {
+  margin: 1.5rem 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;
+}
+.deck-kruh div {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 3px;
+  padding: 1rem 1.1rem; display: grid; gap: .2rem;
+}
+.deck-kruh strong { font-family: var(--display); font-size: 1rem; }
+.deck-kruh span {
+  font-family: var(--display); font-size: .74rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent);
+}
+
+.deck-ramecek {
+  margin: 1.6rem 0 0; max-width: 46rem;
+  background: var(--accent-jemny); border-radius: 3px;
+  padding: 1.2rem 1.4rem;
+}
+.deck-ramecek .stitek { border-top-color: var(--accent); margin-bottom: .6rem; }
+
+.deck-pruh {
+  margin: 1.6rem 0 0; background: var(--ink); color: var(--ground);
+  padding: .9rem 1.2rem; border-radius: 3px;
+  font-family: var(--display); font-size: 1rem; max-width: 46rem;
+}
+.deck-zaver {
+  margin: 1.6rem 0 0; font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem); letter-spacing: -.01em;
+}
+
+.pozn-tymu { margin-top: 1.8rem; color: var(--muted); font-size: .98rem; max-width: 56ch; }
