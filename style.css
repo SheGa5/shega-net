@@ -645,3 +645,11 @@ button.tlacitko { cursor: pointer; font-size: .9rem; justify-self: start; }
 }
 
 .pozn-tymu { margin-top: 1.8rem; color: var(--muted); font-size: .98rem; max-width: 56ch; }
+
+/* List dokumentu nad textem. Stin a ramecek drzi iluzi stranky, aby bylo
+   videt, ze jde o prevzaty list, ne o obrazek k clanku. */
+.deck-list { margin: 0 0 1.6rem; }
+.deck-list img {
+  width: 100%; border: 1px solid var(--line); border-radius: 3px;
+  box-shadow: var(--stin);
+}

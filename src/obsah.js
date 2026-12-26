@@ -155,8 +155,14 @@ const MARCO = {
   nazev: 'The Marco Polo Protocol',
   podnazev: 'Timeless Principles for Navigating the Modern Enterprise',
   lede: 'A reading deck on Ethics, Trust, and Vision as Strategic Capital.',
+  // Sila teto kapitoly je v obrazcich, ne v textu - jsou to puvodni listy
+  // dokumentu, vytazene z nej, ne prekreslene. Text pod nimi zustava kvuli
+  // vyhledavani, cteckam a tomu, aby se dal citovat.
+  titulniObrazek: '01.jpg',
+  titulniPopis: 'Title page of The Marco Polo Protocol',
   strany: [
     {
+      obrazek: '02.jpg', obrazekPopis: 'An astrolabe beside a network of trust, ethics and strategic alliances',
       h: 'The Territory Has Changed, The Survival Kit Has Not',
       p: [`Global business is an expedition into uncertainty. To navigate complex
            markets and forge lasting alliances, executives often rely on capital and
@@ -169,6 +175,7 @@ const MARCO = {
       },
     },
     {
+      obrazek: '03.jpg', obrazekPopis: 'Three cards: the sword, the shield and the compass',
       h: 'Three Instruments for the Strategic Arsenal',
       trojice: [
         ['The Sword', 'Truth & Business Ethics', 'The Tool of Action'],
@@ -179,6 +186,7 @@ const MARCO = {
            success, reduced friction, and growth.`],
     },
     {
+      obrazek: '04.jpg', obrazekPopis: 'A sword across the page beside Honesty, Transparency and Integrity',
       h: 'Truth is an Active Weapon, Not a Passive Virtue',
       citat: '“With truth as my sword.”',
       body: [
@@ -187,6 +195,7 @@ const MARCO = {
       ],
     },
     {
+      obrazek: '05.jpg', obrazekPopis: 'A temple on foundations of credibility and truth, rising to long-term profitability',
       h: 'The Economic Value of Credibility',
       podnadpis: 'Business Ethics is the Foundation',
       cislovane: [
@@ -198,6 +207,7 @@ const MARCO = {
       schemaPopis: 'Sustainable Growth',
     },
     {
+      obrazek: '06.jpg', obrazekPopis: 'Two clasped hands over a compass rose',
       h: 'Trust is the Ultimate Risk Mitigation Strategy',
       citat: '“The trust of my hosts as my shield.”',
       body: [
@@ -206,6 +216,7 @@ const MARCO = {
       ],
     },
     {
+      obrazek: '07.jpg', obrazekPopis: 'Three panels: negotiation, alliance and mutual respect',
       h: 'Reducing the Friction of Commerce',
       podnadpis: 'Trust is not just a warm feeling; it is a Strategic Asset.',
       trojice: [
@@ -216,6 +227,7 @@ const MARCO = {
       pruh: 'In business, trust reduces friction and enhances cooperation.',
     },
     {
+      obrazek: '08.jpg', obrazekPopis: 'A compass needle pointing north beside the Compass and Alignment',
       h: 'Vision Aligns Incentives and Direction',
       citat: '“Faith as our guide, we shall both reap the rewards of our endeavors.”',
       body: [
@@ -224,6 +236,7 @@ const MARCO = {
       ],
     },
     {
+      obrazek: '09.jpg', obrazekPopis: 'Two curves - our interests and partner interests - merging into one rising arrow',
       h: 'The Architecture of the Win-Win Scenario',
       podnadpis: 'Shared Vision and Mutual Benefits.',
       sipka: ['Our Interests', 'Partner Interests', 'Alignment of Incentives', 'Mutual Rewards'],
@@ -231,6 +244,7 @@ const MARCO = {
            benefit. This alignment is the engine that drives growth and innovation.`],
     },
     {
+      obrazek: '10.jpg', obrazekPopis: 'A cycle of sword, shield and compass: establish, protect and propel the relationship',
       h: 'The Ecosystem of Sustainable Success',
       kruh: [
         ['Establish Relationship', 'Truth'],
@@ -241,6 +255,7 @@ const MARCO = {
            Truth builds the Trust that allows us to follow the Guide.`],
     },
     {
+      obrazek: '11.jpg', obrazekPopis: 'Sunrise over open water',
       h: 'Navigate with Purpose',
       p: [`The tools for the modern executive are the same as those of the ancient
            explorer. In an era of technological disruption, the human elements of

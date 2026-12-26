@@ -330,7 +330,15 @@ function pbm() {
 // k nemu nepridavat - zadne vlastni mezititulky, zadne shrnuti.
 function marcoPolo() {
   function strana(s) {
-    const kusy = [`<h2>${s.h}</h2>`];
+    // Obrazek je puvodni list dokumentu, ne ilustrace k textu - proto stoji
+    // nad nim a ne vedle nej. Text pod nim nese tataz slova, aby stranka
+    // fungovala i ve vyhledavani a ve ctecce.
+    const kusy = [];
+    if (s.obrazek) kusy.push(`<figure class="deck-list">
+          <img src="/images/marco-polo/${s.obrazek}" alt="${s.obrazekPopis || ''}"
+               loading="lazy" width="1100" height="614">
+        </figure>`);
+    kusy.push(`<h2>${s.h}</h2>`);
     if (s.podnadpis) kusy.push(`<p class="podnadpis">${text(s.podnadpis)}</p>`);
     if (s.citat) kusy.push(`<blockquote class="deck-citat">${s.citat}</blockquote>`);
     if (s.p) kusy.push(odstavce(s.p));
@@ -362,6 +370,11 @@ function marcoPolo() {
       <p class="deck-lede">${MARCO.lede}</p>
     </div>
   </section>
+
+  <figure class="plna-foto">
+    <img src="/images/marco-polo/${MARCO.titulniObrazek}" alt="${MARCO.titulniPopis}"
+         width="1100" height="614">
+  </figure>
 
   <div class="deck">
     ${MARCO.strany.map(strana).join('\n    ')}
