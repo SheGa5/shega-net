@@ -50,7 +50,7 @@
     }).catch(function (err) {
       // Mail jako zachranna brzda: kdyz server nebezi, at se clovek ma jak ozvat.
       hlaska('Sorry, sending failed (' + err.message + '). Please write to '
-        + 'shega.consulting.ltd@gmail.com instead.', 'chyba');
+        + 'info@shega.net instead.', 'chyba');
     }).then(function () {
       tlacitko.disabled = false;
     });

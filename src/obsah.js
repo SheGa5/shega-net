@@ -17,7 +17,7 @@ const FIRMA = {
   nazev: 'Shega Consulting',
   claim: 'Project management and business consulting from Prague.',
   zalozeno: 'EST. 2010',
-  email: 'shega.consulting.ltd@gmail.com',
+  email: 'info@shega.net',
   telefon: '+420 604 962 398',
   telefonLink: '+420604962398',
   adresa: ['Zámek Slovanka, Hlubočepy', '152 00 Praha, Czech Republic'],
